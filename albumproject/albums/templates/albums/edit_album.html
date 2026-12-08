@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Album</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            text-align: center;
+        }
+
+        form {
+            background: white;
+            width: 350px;
+            margin: 50px auto;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+        }
+
+        button {
+            background: #333366;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Edit Album</h1>
+
+    <form method="POST" onsubmit="return validateForm()">
+
+        {% csrf_token %}
+
+        <input type="text" name="album_name"
+               id="album_name"
+               value="{{ album.album_name }}">
+
+        <input type="text" name="artist"
+               id="artist"
+               value="{{ album.artist }}">
+
+        <input type="text" name="genre"
+               id="genre"
+               value="{{ album.genre }}">
+
+        <input type="text" name="year"
+               id="year"
+               value="{{ album.year }}">
+
+        <button type="submit">Update Album</button>
+
+    </form>
+
+    <a href="{% url 'album_list' %}">Back to Albums</a>
+
+    <script>
+        function validateForm() {
+
+            let fields = [
+                "album_name",
+                "artist",
+                "genre",
+                "year"
+            ];
+
+            for (let field of fields) {
+
+                let value = document.getElementById(field).value.trim();
+
+                if (value === "") {
+                    alert("Please fill all fields!");
+                    return false;
+                }
+            }
+
+            return true;
+        }
+    </script>
+
+</body>
+</html>

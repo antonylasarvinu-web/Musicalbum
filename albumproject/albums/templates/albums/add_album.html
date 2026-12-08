@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Album</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            text-align: center;
+        }
+
+        form {
+            background: white;
+            width: 350px;
+            margin: 50px auto;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+        }
+
+        button {
+            background: #333366;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            cursor: pointer;
+        }
+
+        a {
+            display: block;
+            margin: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Add New Album</h1>
+
+    <form method="POST" onsubmit="return validateForm()">
+
+        {% csrf_token %}
+
+        <input type="text" name="album_name"
+               id="album_name" placeholder="Album Name">
+
+        <input type="text" name="artist"
+               id="artist" placeholder="Artist">
+
+        <input type="text" name="genre"
+               id="genre" placeholder="Genre">
+
+        <input type="text" name="year"
+               id="year" placeholder="Year">
+
+        <button type="submit">Save Album</button>
+
+    </form>
+
+    <a href="{% url 'home' %}">Back to Home</a>
+
+    <script>
+        function validateForm() {
+
+            let album = document.getElementById("album_name").value.trim();
+            let artist = document.getElementById("artist").value.trim();
+            let genre = document.getElementById("genre").value.trim();
+            let year = document.getElementById("year").value.trim();
+
+            if (album === "" || artist === "" ||
+                genre === "" || year === "") {
+
+                alert("Please fill all fields!");
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+
+</body>
+</html>
